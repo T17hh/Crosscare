@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-neutral-gray-800 bg-white antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-trust-blue text-white px-6 py-3 rounded-btn font-semibold
+           transition-all duration-200 hover:bg-trust-blue-deep hover:shadow-card-hover
+           focus:outline-none focus:ring-2 focus:ring-trust-blue focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-trust-blue text-trust-blue px-6 py-3 rounded-btn font-semibold
+           transition-all duration-200 hover:bg-trust-blue hover:text-white
+           focus:outline-none focus:ring-2 focus:ring-trust-blue focus:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply border border-neutral-gray-200 text-neutral-gray-800 px-4 py-2 rounded-btn
+           transition-all duration-200 hover:border-trust-blue hover:text-trust-blue
+           focus:outline-none focus:ring-2 focus:ring-trust-blue focus:ring-offset-2;
+  }
+
+  .card {
+    @apply bg-white rounded-card shadow-card
+           transition-all duration-200 hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+
+  .input-field {
+    @apply w-full border-b-2 border-neutral-gray-200 px-3 py-2 text-body
+           transition-colors duration-200 focus:border-trust-blue focus:outline-none
+           bg-transparent;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-caption
+           bg-neutral-gray-50 text-neutral-gray-600;
+  }
+
+  .badge-gold {
+    @apply badge bg-luxury-gold-light text-luxury-gold font-medium;
+  }
+
+  .section-title {
+    @apply text-h1 md:text-3xl font-heading text-neutral-gray-800 mb-3;
+  }
+
+  .section-subtitle {
+    @apply text-caption md:text-body text-neutral-gray-600 max-w-2xl;
+  }
+}
+
+@layer utilities {
+  .skeleton {
+    @apply animate-pulse bg-neutral-gray-100 rounded-card;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .backdrop-blur-nav {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out both;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out both;
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
